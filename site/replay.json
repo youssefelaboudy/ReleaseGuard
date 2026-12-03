@@ -1,0 +1,1297 @@
+{
+  "runs": [
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "immediate",
+      "fault": "none",
+      "state": "healthy",
+      "exposed": 10000,
+      "affected": 0,
+      "detect_tick": null,
+      "recovery_ticks": null,
+      "seconds": 0.096839,
+      "cpu_seconds": 0.09375,
+      "recovery_seconds": null,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "window",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "healthy",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "canary",
+      "fault": "none",
+      "state": "healthy",
+      "exposed": 10000,
+      "affected": 0,
+      "detect_tick": null,
+      "recovery_ticks": null,
+      "seconds": 0.100832,
+      "cpu_seconds": 0.078125,
+      "recovery_seconds": null,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "window",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 29.01,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.96,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "window",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "healthy",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "progressive",
+      "fault": "none",
+      "state": "healthy",
+      "exposed": 10000,
+      "affected": 0,
+      "detect_tick": null,
+      "recovery_ticks": null,
+      "seconds": 0.189046,
+      "cpu_seconds": 0.171875,
+      "recovery_seconds": null,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "window",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 29.01,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.96,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "window",
+          "detail": {
+            "endpoints": 500,
+            "reporting": 500,
+            "errors": 0,
+            "requests": 50000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.45,
+            "stage_pct": 5,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 500,
+            "reporting": 500,
+            "errors": 0,
+            "requests": 50000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 28.11,
+            "stage_pct": 5,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "window",
+          "detail": {
+            "endpoints": 2500,
+            "reporting": 2500,
+            "errors": 0,
+            "requests": 250000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 28.05,
+            "stage_pct": 25,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 2500,
+            "reporting": 2500,
+            "errors": 0,
+            "requests": 250000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.93,
+            "stage_pct": 25,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "window",
+          "detail": {
+            "endpoints": 5000,
+            "reporting": 5000,
+            "errors": 0,
+            "requests": 500000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.95,
+            "stage_pct": 50,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 5000,
+            "reporting": 5000,
+            "errors": 0,
+            "requests": 500000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 28.09,
+            "stage_pct": 50,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "window",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "healthy",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "immediate",
+      "fault": "broad",
+      "state": "recovered",
+      "exposed": 10000,
+      "affected": 10000,
+      "detect_tick": 1,
+      "recovery_ticks": 2,
+      "seconds": 0.125926,
+      "cpu_seconds": 0.078125,
+      "recovery_seconds": 0.06873774528503418,
+      "database_bytes": 1179648,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "paused",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 300000,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.3,
+            "availability": 0.7,
+            "latency_p95": 346,
+            "cpu_pct": 82.97,
+            "stage_pct": 100,
+            "failed_checks": [
+              "error rate",
+              "p95 latency"
+            ],
+            "affected_count": 10000
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "restored",
+          "detail": {
+            "restored": 10000,
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "recovered",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "revision_mismatches": 0,
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "canary",
+      "fault": "broad",
+      "state": "recovered",
+      "exposed": 100,
+      "affected": 100,
+      "detect_tick": 1,
+      "recovery_ticks": 2,
+      "seconds": 0.078538,
+      "cpu_seconds": 0.046875,
+      "recovery_seconds": 0.024929285049438477,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "paused",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 3000,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.3,
+            "availability": 0.7,
+            "latency_p95": 346,
+            "cpu_pct": 84.01,
+            "stage_pct": 1,
+            "failed_checks": [
+              "error rate",
+              "p95 latency"
+            ],
+            "affected_count": 100
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "restored",
+          "detail": {
+            "restored": 100,
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "recovered",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 26.8,
+            "revision_mismatches": 0,
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "progressive",
+      "fault": "broad",
+      "state": "recovered",
+      "exposed": 100,
+      "affected": 100,
+      "detect_tick": 1,
+      "recovery_ticks": 2,
+      "seconds": 0.051418,
+      "cpu_seconds": 0.046875,
+      "recovery_seconds": 0.017702341079711914,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "paused",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 3000,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.3,
+            "availability": 0.7,
+            "latency_p95": 346,
+            "cpu_pct": 84.01,
+            "stage_pct": 1,
+            "failed_checks": [
+              "error rate",
+              "p95 latency"
+            ],
+            "affected_count": 100
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "restored",
+          "detail": {
+            "restored": 100,
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "recovered",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 26.8,
+            "revision_mismatches": 0,
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "immediate",
+      "fault": "rare",
+      "state": "healthy",
+      "exposed": 10000,
+      "affected": 107,
+      "detect_tick": null,
+      "recovery_ticks": null,
+      "seconds": 0.08947,
+      "cpu_seconds": 0.09375,
+      "recovery_seconds": null,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "window",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 3210,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.00321,
+            "availability": 0.99679,
+            "latency_p95": 61,
+            "cpu_pct": 28.56,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 107
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "healthy",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 3210,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.00321,
+            "availability": 0.99679,
+            "latency_p95": 61,
+            "cpu_pct": 28.56,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 107
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "canary",
+      "fault": "rare",
+      "state": "healthy",
+      "exposed": 10000,
+      "affected": 107,
+      "detect_tick": null,
+      "recovery_ticks": null,
+      "seconds": 0.085283,
+      "cpu_seconds": 0.078125,
+      "recovery_seconds": null,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "window",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 29.01,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.96,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "window",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 3210,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.00321,
+            "availability": 0.99679,
+            "latency_p95": 61,
+            "cpu_pct": 28.55,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 107
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "healthy",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 3210,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.00321,
+            "availability": 0.99679,
+            "latency_p95": 61,
+            "cpu_pct": 28.55,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 107
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "progressive",
+      "fault": "rare",
+      "state": "healthy",
+      "exposed": 10000,
+      "affected": 107,
+      "detect_tick": null,
+      "recovery_ticks": null,
+      "seconds": 0.144288,
+      "cpu_seconds": 0.109375,
+      "recovery_seconds": null,
+      "database_bytes": 1130496,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "window",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 29.01,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.96,
+            "stage_pct": 1,
+            "failed_checks": [],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "window",
+          "detail": {
+            "endpoints": 500,
+            "reporting": 500,
+            "errors": 180,
+            "requests": 50000,
+            "coverage": 1.0,
+            "error_rate": 0.0036,
+            "availability": 0.9964,
+            "latency_p95": 61,
+            "cpu_pct": 28.11,
+            "stage_pct": 5,
+            "failed_checks": [],
+            "affected_count": 6
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 500,
+            "reporting": 500,
+            "errors": 180,
+            "requests": 50000,
+            "coverage": 1.0,
+            "error_rate": 0.0036,
+            "availability": 0.9964,
+            "latency_p95": 61,
+            "cpu_pct": 28.77,
+            "stage_pct": 5,
+            "failed_checks": [],
+            "affected_count": 6
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "window",
+          "detail": {
+            "endpoints": 2500,
+            "reporting": 2500,
+            "errors": 660,
+            "requests": 250000,
+            "coverage": 1.0,
+            "error_rate": 0.00264,
+            "availability": 0.99736,
+            "latency_p95": 61,
+            "cpu_pct": 28.53,
+            "stage_pct": 25,
+            "failed_checks": [],
+            "affected_count": 22
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 2500,
+            "reporting": 2500,
+            "errors": 660,
+            "requests": 250000,
+            "coverage": 1.0,
+            "error_rate": 0.00264,
+            "availability": 0.99736,
+            "latency_p95": 61,
+            "cpu_pct": 28.41,
+            "stage_pct": 25,
+            "failed_checks": [],
+            "affected_count": 22
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "window",
+          "detail": {
+            "endpoints": 5000,
+            "reporting": 5000,
+            "errors": 1650,
+            "requests": 500000,
+            "coverage": 1.0,
+            "error_rate": 0.0033,
+            "availability": 0.9967,
+            "latency_p95": 61,
+            "cpu_pct": 28.55,
+            "stage_pct": 50,
+            "failed_checks": [],
+            "affected_count": 55
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "promoted",
+          "detail": {
+            "endpoints": 5000,
+            "reporting": 5000,
+            "errors": 1650,
+            "requests": 500000,
+            "coverage": 1.0,
+            "error_rate": 0.0033,
+            "availability": 0.9967,
+            "latency_p95": 61,
+            "cpu_pct": 28.7,
+            "stage_pct": 50,
+            "failed_checks": [],
+            "affected_count": 55
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "window",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 3210,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.00321,
+            "availability": 0.99679,
+            "latency_p95": 61,
+            "cpu_pct": 28.56,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 107
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "healthy",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 3210,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.00321,
+            "availability": 0.99679,
+            "latency_p95": 61,
+            "cpu_pct": 28.56,
+            "stage_pct": 100,
+            "failed_checks": [],
+            "affected_count": 107
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "immediate",
+      "fault": "silent",
+      "state": "recovered",
+      "exposed": 10000,
+      "affected": 0,
+      "detect_tick": 1,
+      "recovery_ticks": 2,
+      "seconds": 0.152617,
+      "cpu_seconds": 0.125,
+      "recovery_seconds": 0.0952749252319336,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "paused",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 0,
+            "errors": 0,
+            "requests": 0,
+            "coverage": 0.0,
+            "error_rate": null,
+            "availability": null,
+            "latency_p95": null,
+            "cpu_pct": null,
+            "stage_pct": 100,
+            "failed_checks": [
+              "telemetry coverage"
+            ],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "restored",
+          "detail": {
+            "restored": 10000,
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "recovered",
+          "detail": {
+            "endpoints": 10000,
+            "reporting": 10000,
+            "errors": 0,
+            "requests": 1000000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 27.97,
+            "revision_mismatches": 0,
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "canary",
+      "fault": "silent",
+      "state": "recovered",
+      "exposed": 100,
+      "affected": 0,
+      "detect_tick": 1,
+      "recovery_ticks": 2,
+      "seconds": 0.078659,
+      "cpu_seconds": 0.046875,
+      "recovery_seconds": 0.02650308609008789,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "paused",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 0,
+            "errors": 0,
+            "requests": 0,
+            "coverage": 0.0,
+            "error_rate": null,
+            "availability": null,
+            "latency_p95": null,
+            "cpu_pct": null,
+            "stage_pct": 1,
+            "failed_checks": [
+              "telemetry coverage"
+            ],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "restored",
+          "detail": {
+            "restored": 100,
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "recovered",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 26.8,
+            "revision_mismatches": 0,
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "seed": 42,
+      "strategy": "progressive",
+      "fault": "silent",
+      "state": "recovered",
+      "exposed": 100,
+      "affected": 0,
+      "detect_tick": 1,
+      "recovery_ticks": 2,
+      "seconds": 0.07602,
+      "cpu_seconds": 0.046875,
+      "recovery_seconds": 0.030526161193847656,
+      "database_bytes": 1122304,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "accepted",
+          "detail": {
+            "revision": "7f7f8012408c26ba",
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 1,
+          "kind": "paused",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 0,
+            "errors": 0,
+            "requests": 0,
+            "coverage": 0.0,
+            "error_rate": null,
+            "availability": null,
+            "latency_p95": null,
+            "cpu_pct": null,
+            "stage_pct": 1,
+            "failed_checks": [
+              "telemetry coverage"
+            ],
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "restored",
+          "detail": {
+            "restored": 100,
+            "affected_count": 0
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "recovered",
+          "detail": {
+            "endpoints": 100,
+            "reporting": 100,
+            "errors": 0,
+            "requests": 10000,
+            "coverage": 1.0,
+            "error_rate": 0.0,
+            "availability": 1.0,
+            "latency_p95": 61,
+            "cpu_pct": 26.8,
+            "revision_mismatches": 0,
+            "affected_count": 0
+          }
+        }
+      ],
+      "changes": [
+        {
+          "cache_mb": [
+            32,
+            64
+          ],
+          "name": [
+            "baseline",
+            "candidate"
+          ]
+        }
+      ]
+    }
+  ]
+}
