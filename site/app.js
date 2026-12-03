@@ -1,8 +1,10 @@
+import { monitor } from "./monitor.js";
+let replayTick = null;
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "—").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const human = value => typeof value === "number" ? value.toLocaleString(undefined,{maximumFractionDigits:2}) : value ?? "—";
 const cards = items => '<div class="grid">'+items.map(([k,v])=>'<div class="card"><span class="label">'+esc(k)+'</span><strong>'+esc(human(v))+'</strong></div>').join("")+'</div>';
-const table = (headers,rows) => '<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(human(v))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+const table = (headers,rows) => !rows.length ? '<p class="empty">No records yet. Start a deployment to populate this view.</p>' : '<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(human(v))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
 const panel = (title,html) => '<section class="panel"><h2>'+esc(title)+'</h2>'+html+'</section>';
 const select = (id,title,values,current) => '<label>'+esc(title)+'<select id="'+id+'">'+values.map(([v,label])=>'<option value="'+esc(v)+'" '+(v===current?"selected":"")+'>'+esc(label)+'</option>').join("")+'</select></label>';
 let runs=[], live=false, tab="Overview", fault="broad", strategy="canary", stream, activeRun, fleets=[], deployed=[];
@@ -22,6 +24,7 @@ function comparison(rows){return rows.map(r=>'<p><b>'+esc(r.strategy)+'</b> · '
 function render(){
   $("tabs").innerHTML=views.filter(t=>live||["Overview","Benchmarks","Incident reports","Rollback history"].includes(t)).map(t=>'<button '+(tab===t?'class="active" aria-current="page"':'')+'>'+t+'</button>').join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{stream?.close();tab=b.textContent;render()});
+  $("heading").textContent=tab==="Overview"?"Rollout monitor":tab;
   const row=runs.find(r=>r.fault===fault&&r.strategy===strategy);
   const peers=runs.filter(r=>r.fault===fault);
   const controls='<div class="controls">'+select("fault","Recorded scenario",scenarios,fault)+select("strategy","Policy",strategies,strategy)+'</div>';
@@ -30,8 +33,8 @@ function render(){
   const config='<label>Configuration · JSON or YAML<textarea id="config">schema: 1\nname: candidate\ncache_mb: 64\nmin_agent: 2</textarea></label>';
   let html="";
   if(tab==="Overview"||tab==="Benchmarks"){
-    html=controls+cards([["Fleet",row.size],["Exposed",row.exposed],["Affected",row.affected],["Recovery ticks",row.recovery_ticks]])+
-      '<div class="columns">'+panel("Exposure by policy",comparison(peers))+panel("Experiment conditions",table(["Parameter","Value"],[["Fleet seed",row.seed],["Observation clock","Logical ticks"],["Requests per reporter",100],["Outcome",row.state]]))+'</div>'+
+    html=controls+(tab==="Overview"?monitor(row,replayTick??row.events.length-1):cards([["Fleet",row.size],["Exposed",row.exposed],["Affected",row.affected],["Recovery ticks",row.recovery_ticks]]))+
+      '<div class="columns">'+panel("Exposure by policy",comparison(peers))+panel("Run summary",table(["Measurement","Result"],[["Fleet seed",row.seed],["Endpoints affected",row.affected],["Release outcome",row.state],["Wall time",human(row.seconds*1000)+" ms"]]))+'</div>'+
       (tab==="Overview"?panel("Recorded decision timeline",timeline(row.events)):panel("Measured runtime",table(["Policy","CPU ms","Wall ms","Recovery ms","Database bytes"],peers.map(r=>[r.strategy,r.cpu_seconds*1000,r.seconds*1000,r.recovery_seconds===null?null:r.recovery_seconds*1000,r.database_bytes]))));
   }else if(tab==="Settings"){
     html=panel("New fleet defaults",'<div class="controls"><label>Endpoint count<input id="size" type="number" min="1" max="10000" value="'+Number(prefs.size)+'"></label><label>Seed<input id="seed" type="number" value="'+Number(prefs.seed)+'"></label><button id="save">Save locally</button></div>');
@@ -44,11 +47,17 @@ function render(){
   }else if(live){
     html=panel(tab,'<div class="controls">'+liveSelect+'<button id="watch">Inspect deployment</button>'+(tab==="Live health"?'<button id="rollback">Request rollback</button>':'')+'</div><div id="details"></div>');
   }else{
-    const incidents=runs.filter(r=>r.state==="recovered");
-    html=panel("Recorded recoveries",table(["Scenario","Policy","Affected","Restored","Recovery ticks"],incidents.map(r=>[r.fault,r.strategy,r.affected,r.exposed,r.recovery_ticks])))+controls+panel("Incident evidence",timeline(row.events));
+    if(tab==="Incident reports"){
+      const pause=row.events.find(e=>e.kind==="paused");
+      html=controls+(pause?panel("Failed health checks",table(["Tick","Policy","Failed checks","Affected endpoints"],[[pause.seq,row.strategy,pause.detail.failed_checks.join(", "),row.affected]]))+panel("Incident evidence",timeline(row.events)):panel("Incident evidence",'<p class="empty">No rollback incident was recorded for this run.</p>'));
+    }else{
+      const recoveries=runs.filter(r=>r.state==="recovered");
+      html=panel("Verified recoveries",table(["Scenario","Policy","Endpoints restored","Recovery ticks","Recovery time"],recoveries.map(r=>[scenarios.find(s=>s[0]===r.fault)[1],r.strategy,r.exposed,r.recovery_ticks,human(r.recovery_seconds*1000)+" ms"])));
+    }
   }
   $("view").innerHTML=html;
-  bind("fault","change",()=>{fault=$("fault").value;render()});bind("strategy","change",()=>{strategy=$("strategy").value;render()});
+  bind("fault","change",()=>{fault=$("fault").value;replayTick=null;render();$("fault").focus()});bind("strategy","change",()=>{strategy=$("strategy").value;replayTick=null;render();$("strategy").focus()});
+  document.querySelectorAll("[data-tick]").forEach(b=>b.onclick=()=>{replayTick=Number(b.dataset.tick);render();document.querySelectorAll("[data-tick]")[replayTick].focus()});
   bind("newfleet","click",async()=>{await api("v1/fleets",prefs);await refresh();render()});
   bind("refresh","click",async()=>{await refresh();render()});
   bind("lookup","click",async()=>{const rows=await api("v1/fleets/"+Number($("fleet").value));$("inventory").innerHTML=table(["Profile","Revision","Count"],rows.map(r=>[r.profile,r.revision,r.endpoints]))});
@@ -75,6 +84,5 @@ async function refresh(){[fleets,deployed]=await Promise.all([api("v1/fleets"),a
 try{
   const data=await api("replay.json");runs=data.runs;
   if(!location.hostname.endsWith("github.io")){try{await refresh();live=true}catch{}}
-  $("mode").textContent=live?"Local operator console":"Recorded experiment replay";render();
-}catch(e){$("status").textContent="Experiment data unavailable: "+e.message}
-
+  $("status").textContent="";$("mode").textContent=live?"Local operator console":"Recorded experiment replay";render();
+}catch(e){$("status").textContent="Experiment data unavailable: "+e.message;const retry=document.createElement("button");retry.textContent="Retry";retry.onclick=()=>location.reload();$("status").append(" ",retry)}
