@@ -1,5 +1,5 @@
 import { monitor } from "./monitor.js";
-let replayTick = null;
+let replayTick = null, traces = {};
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "—").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const human = value => typeof value === "number" ? value.toLocaleString(undefined,{maximumFractionDigits:2}) : value ?? "—";
@@ -24,7 +24,7 @@ function comparison(rows){return rows.map(r=>'<p><b>'+esc(r.strategy)+'</b> · '
 function render(){
   $("tabs").innerHTML=views.filter(t=>live||["Overview","Benchmarks","Incident reports","Rollback history"].includes(t)).map(t=>'<button '+(tab===t?'class="active" aria-current="page"':'')+'>'+t+'</button>').join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{stream?.close();tab=b.textContent;render()});
-  $("heading").textContent=tab==="Overview"?"Rollout monitor":tab;
+  $("heading").textContent=tab==="Overview"?"Rollout monitoring dashboard":tab;
   const row=runs.find(r=>r.fault===fault&&r.strategy===strategy);
   const peers=runs.filter(r=>r.fault===fault);
   const controls='<div class="controls">'+select("fault","Recorded scenario",scenarios,fault)+select("strategy","Policy",strategies,strategy)+'</div>';
@@ -33,7 +33,7 @@ function render(){
   const config='<label>Configuration · JSON or YAML<textarea id="config">schema: 1\nname: candidate\ncache_mb: 64\nmin_agent: 2</textarea></label>';
   let html="";
   if(tab==="Overview"||tab==="Benchmarks"){
-    html=controls+(tab==="Overview"?monitor(row,replayTick??row.events.length-1):cards([["Fleet",row.size],["Exposed",row.exposed],["Affected",row.affected],["Recovery ticks",row.recovery_ticks]]))+
+    html=controls+(tab==="Overview"?monitor(row,replayTick??row.detect_tick??row.events.length-1,traces):cards([["Fleet",row.size],["Exposed",row.exposed],["Affected",row.affected],["Recovery ticks",row.recovery_ticks]]))+
       '<div class="columns">'+panel("Exposure by policy",comparison(peers))+panel("Run summary",table(["Measurement","Result"],[["Fleet seed",row.seed],["Endpoints affected",row.affected],["Release outcome",row.state],["Wall time",human(row.seconds*1000)+" ms"]]))+'</div>'+
       (tab==="Overview"?panel("Recorded decision timeline",timeline(row.events)):panel("Measured runtime",table(["Policy","CPU ms","Wall ms","Recovery ms","Database bytes"],peers.map(r=>[r.strategy,r.cpu_seconds*1000,r.seconds*1000,r.recovery_seconds===null?null:r.recovery_seconds*1000,r.database_bytes]))));
   }else if(tab==="Settings"){
@@ -82,7 +82,7 @@ async function watch(id){
 }
 async function refresh(){[fleets,deployed]=await Promise.all([api("v1/fleets"),api("v1/deployments")])}
 try{
-  const data=await api("replay.json");runs=data.runs;
+  const [data, detail]=await Promise.all([api("replay.json"),api("traces.json")]);runs=data.runs;traces=detail;
   if(!location.hostname.endsWith("github.io")){try{await refresh();live=true}catch{}}
   $("status").textContent="";$("mode").textContent=live?"Local operator console":"Recorded experiment replay";render();
 }catch(e){$("status").textContent="Experiment data unavailable: "+e.message;const retry=document.createElement("button");retry.textContent="Retry";retry.onclick=()=>location.reload();$("status").append(" ",retry)}

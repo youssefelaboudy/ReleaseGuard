@@ -8,6 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from experiments.traces import export_traces
 from releaseguard.model import BASE, STAGES
 from releaseguard.store import Store, TERMINAL
 
@@ -71,6 +72,7 @@ def benchmark():
         writer = csv.DictWriter(f, fieldnames=results[0])
         writer.writeheader()
         writer.writerows(results)
+    export_traces(examples)
     Path("site/replay.json").write_text(json.dumps(dict(runs=examples), indent=2))
     lines = [
         "# Measured benchmarks",
