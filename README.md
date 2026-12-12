@@ -1,5 +1,7 @@
 # ReleaseGuard
 
+[Run a new rollout in your browser](https://youssefelaboudy.github.io/ReleaseGuard/#demo) · Choose a fleet size, seed, compatibility requirement, policy and fault. The browser uses a separate seeded JavaScript model with two agent profiles and in-memory state. Reloading clears the run. Recorded benchmarks use the Python engine and its own fleet generator.
+
 **Validate before deployment. Detect failures early. Recover automatically.**
 
 A deployment reliability lab for synthetic endpoint fleets. Submit a revision, watch the worker promote or pause it, and inspect the evidence it used to verify recovery.
@@ -44,4 +46,3 @@ python -m experiments.benchmark
 ```
 
 [Testing](TESTING.md) · [Design decisions](DESIGN_DECISIONS.md) · [API](API.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
-

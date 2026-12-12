@@ -50,6 +50,15 @@ def main():
                 page.locator("#details strong").filter(has_text="recovered").wait_for(
                     timeout=20000
                 )
+                page.goto(url + "#demo")
+                page.reload()
+                page.locator("[name=agent]").select_option("3")
+                page.locator("form button").click()
+                page.get_by_text("Validation blocked", exact=False).wait_for()
+                page.locator("[name=agent]").select_option("2")
+                page.locator("form button").click()
+                page.locator(".result").filter(has_text="100 exposed").wait_for()
+                assert "recovered" in page.locator(".result").inner_text()
                 browser.close()
         finally:
             process.terminate()

@@ -8,7 +8,7 @@ const table = (headers,rows) => !rows.length ? '<p class="empty">No records yet.
 const panel = (title,html) => '<section class="panel"><h2>'+esc(title)+'</h2>'+html+'</section>';
 const select = (id,title,values,current) => '<label>'+esc(title)+'<select id="'+id+'">'+values.map(([v,label])=>'<option value="'+esc(v)+'" '+(v===current?"selected":"")+'>'+esc(label)+'</option>').join("")+'</select></label>';
 let runs=[], live=false, tab="Overview", fault="broad", strategy="canary", stream, activeRun, fleets=[], deployed=[];
-const views=["Overview","Benchmarks","Deployments","Create deployment","Validator","Endpoint fleet","Live health","Incident reports","Rollback history","Settings"];
+const views=["Overview","Run demo","Benchmarks","Deployments","Create deployment","Validator","Endpoint fleet","Live health","Incident reports","Rollback history","Settings"];
 const scenarios=[["broad","Widespread errors"],["rare","Legacy Windows fault"],["silent","Missing telemetry"],["none","Healthy release"]];
 const strategies=["canary","progressive","immediate"].map(s=>[s,s]);
 const defaults={size:10000,seed:42};
@@ -22,9 +22,16 @@ function bind(id,event,fn){const el=$(id);if(el) el.addEventListener(event,async
 function timeline(events){return table(["Tick","Decision","Exposed","Coverage","Errors","p95 latency","Gate failures"],events.map(e=>[e.seq,e.kind,e.detail.endpoints,e.detail.coverage==null?null:Math.round(e.detail.coverage*100)+"%",e.detail.errors,e.detail.latency_p95==null?null:e.detail.latency_p95+" ms",e.detail.failed_checks?.join(", ")]))}
 function comparison(rows){return rows.map(r=>'<p><b>'+esc(r.strategy)+'</b> · '+esc(human(r.exposed))+' exposed / '+esc(human(r.affected))+' affected</p><div class="bar"><i style="width:'+100*r.exposed/r.size+'%"></i></div>').join("")}
 function render(){
-  $("tabs").innerHTML=views.filter(t=>live||["Overview","Benchmarks","Incident reports","Rollback history"].includes(t)).map(t=>'<button '+(tab===t?'class="active" aria-current="page"':'')+'>'+t+'</button>').join("");
-  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{stream?.close();tab=b.textContent;render()});
+  $("tabs").innerHTML=views.filter(t=>live||["Overview","Run demo","Benchmarks","Incident reports","Rollback history"].includes(t)).map(t=>'<button '+(tab===t?'class="active" aria-current="page"':'')+'>'+t+'</button>').join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{stream?.close();tab=b.textContent;history.replaceState(null,"",location.pathname+(tab==="Run demo"?"#demo":""));render()});
   $("heading").textContent=tab==="Overview"?"Rollout monitoring dashboard":tab;
+  $("mode").textContent=tab==="Run demo"?"Browser simulation":live?"Local operator console":"Recorded experiment replay";
+  $("status").textContent="";
+  if(tab==="Run demo"){
+    $("view").innerHTML='<div id="sandbox"></div>';
+    showDemo($("sandbox"));
+    return;
+  }
   const row=runs.find(r=>r.fault===fault&&r.strategy===strategy);
   const peers=runs.filter(r=>r.fault===fault);
   const controls='<div class="controls">'+select("fault","Recorded scenario",scenarios,fault)+select("strategy","Policy",strategies,strategy)+'</div>';
@@ -81,7 +88,9 @@ async function watch(id){
   stream=new EventSource("v1/deployments/"+id+"/events");stream.onmessage=()=>update().catch(e=>$("status").textContent=e.message);
 }
 async function refresh(){[fleets,deployed]=await Promise.all([api("v1/fleets"),api("v1/deployments")])}
+import {showDemo} from "./demo.js";
 try{
+  if(location.hash==="#demo")tab="Run demo";
   const [data, detail]=await Promise.all([api("replay.json"),api("traces.json")]);runs=data.runs;traces=detail;
   if(!location.hostname.endsWith("github.io")){try{await refresh();live=true}catch{}}
   $("status").textContent="";$("mode").textContent=live?"Local operator console":"Recorded experiment replay";render();
